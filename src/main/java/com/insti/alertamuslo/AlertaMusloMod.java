@@ -87,9 +87,9 @@ public class AlertaMusloMod implements ClientModInitializer {
 		}
 	}
 
-	/** Sin comida en la barra: vuelve a pintar los muslos con un tinte rojo que late suave. */
+	/** Siempre que se cumpla la condicion (con o sin comida en la barra): vuelve a pintar los muslos con un tinte rojo que late suave. */
 	public static void dibujarMuslos(DrawContext ctx, MinecraftClient mc, int top, int right) {
-		if (!debeAvisar(mc) || hayComidaEnBarra(mc.player)) return;
+		if (!debeAvisar(mc)) return;
 		int hambre = mc.player.getHungerManager().getFoodLevel();
 		// Parpadeo suave: el tinte sube de 0 a MUSLOS_ALFA_MAX y baja a 0 (onda suave, ciclo de 1 s). Pasa por "normal" en cada ciclo, nunca queda fijo.
 		float alfa = MUSLOS_ALFA_MAX * muslosOnda();
