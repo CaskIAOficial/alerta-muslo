@@ -1,5 +1,6 @@
 package com.insti.alertamuslo;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -51,7 +52,7 @@ public class AlertaMusloMod implements ClientModInitializer {
 	}
 
 	/** Fuerza maxima del tinte rojo de los muslos (0 a 1). */
-	public static final float MUSLOS_ALFA_MAX = 0.5f;
+	public static final float MUSLOS_ALFA_MAX = 0.35f;
 	/** Duracion de un ciclo completo del parpadeo de los muslos, en ms. */
 	public static final long MUSLOS_CICLO_MS = 1000L;
 
@@ -93,6 +94,10 @@ public class AlertaMusloMod implements ClientModInitializer {
 		// Parpadeo suave: el tinte sube de 0 a MUSLOS_ALFA_MAX y baja a 0 (onda suave, ciclo de 1 s). Pasa por "normal" en cada ciclo, nunca queda fijo.
 		float alfa = MUSLOS_ALFA_MAX * muslosOnda();
 		if (alfa < 0.01f) return;
+		// Vanilla termina renderFood con disableBlend(); nuestro codigo corre despues, asi que sin blend
+		// el alfa se ignoraba y el tinte salia opaco. Hay que activar el blend a mano.
+		RenderSystem.enableBlend();
+		RenderSystem.defaultBlendFunc();
 		ctx.setShaderColor(1f, 0.12f, 0.12f, alfa);
 		for (int i = 0; i < 10; i++) {
 			int x = right - i * 8 - 9;
@@ -104,5 +109,6 @@ public class AlertaMusloMod implements ClientModInitializer {
 			}
 		}
 		ctx.setShaderColor(1f, 1f, 1f, 1f);
+		RenderSystem.disableBlend(); // mismo estado en que vanilla deja el HUD
 	}
 }
