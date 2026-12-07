@@ -50,9 +50,15 @@ public class AlertaMusloMod implements ClientModInitializer {
 		return (float) (0.5 - 0.5 * Math.cos(t * Math.PI * 2));
 	}
 
-	/** Ciclo de 600 ms: primera mitad encendido, segunda mitad apagado (muslos normales). */
-	public static boolean muslosEncendidos() {
-		return (System.currentTimeMillis() % 600L) < 300L;
+	/** Fuerza maxima del tinte rojo de los muslos (0 a 1). */
+	public static final float MUSLOS_ALFA_MAX = 0.5f;
+	/** Duracion de un ciclo completo del parpadeo de los muslos, en ms. */
+	public static final long MUSLOS_CICLO_MS = 1000L;
+
+	/** Onda suave 0..1 con el reloj real: 0 = muslos normales, 1 = tinte maximo. */
+	public static float muslosOnda() {
+		double t = (System.currentTimeMillis() % MUSLOS_CICLO_MS) / (double) MUSLOS_CICLO_MS;
+		return (float) (0.5 - 0.5 * Math.cos(t * Math.PI * 2));
 	}
 
 	private static int rojo(float alfa) {
@@ -84,9 +90,10 @@ public class AlertaMusloMod implements ClientModInitializer {
 	public static void dibujarMuslos(DrawContext ctx, MinecraftClient mc, int top, int right) {
 		if (!debeAvisar(mc) || hayComidaEnBarra(mc.player)) return;
 		int hambre = mc.player.getHungerManager().getFoodLevel();
-		// Parpadeo claro: 0,3 s en rojo y 0,3 s normal (ciclo de 0,6 s). Nunca queda fijo.
-		if (!muslosEncendidos()) return;
-		ctx.setShaderColor(1f, 0.12f, 0.12f, 0.9f);
+		// Parpadeo suave: el tinte sube de 0 a MUSLOS_ALFA_MAX y baja a 0 (onda suave, ciclo de 1 s). Pasa por "normal" en cada ciclo, nunca queda fijo.
+		float alfa = MUSLOS_ALFA_MAX * muslosOnda();
+		if (alfa < 0.01f) return;
+		ctx.setShaderColor(1f, 0.12f, 0.12f, alfa);
 		for (int i = 0; i < 10; i++) {
 			int x = right - i * 8 - 9;
 			int punto = i * 2 + 1;
