@@ -52,7 +52,7 @@ public class AlertaMusloMod implements ClientModInitializer {
 	}
 
 	/** Fuerza maxima del tinte rojo de los muslos (0 a 1). */
-	public static final float MUSLOS_ALFA_MAX = 0.35f;
+	public static final float MUSLOS_ALFA_MAX = 0.45f;
 	/** Duracion de un ciclo completo del parpadeo de los muslos, en ms. */
 	public static final long MUSLOS_CICLO_MS = 1000L;
 
