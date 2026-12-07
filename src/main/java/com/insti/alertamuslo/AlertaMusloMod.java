@@ -50,6 +50,11 @@ public class AlertaMusloMod implements ClientModInitializer {
 		return (float) (0.5 - 0.5 * Math.cos(t * Math.PI * 2));
 	}
 
+	/** Ciclo de 600 ms: primera mitad encendido, segunda mitad apagado (muslos normales). */
+	public static boolean muslosEncendidos() {
+		return (System.currentTimeMillis() % 600L) < 300L;
+	}
+
 	private static int rojo(float alfa) {
 		return (Math.round(alfa * 255) << 24) | 0xFF2020;
 	}
@@ -79,8 +84,9 @@ public class AlertaMusloMod implements ClientModInitializer {
 	public static void dibujarMuslos(DrawContext ctx, MinecraftClient mc, int top, int right) {
 		if (!debeAvisar(mc) || hayComidaEnBarra(mc.player)) return;
 		int hambre = mc.player.getHungerManager().getFoodLevel();
-		float a = 0.25f + 0.45f * pulso();
-		ctx.setShaderColor(1f, 0.15f, 0.15f, a);
+		// Parpadeo claro: 0,3 s en rojo y 0,3 s normal (ciclo de 0,6 s). Nunca queda fijo.
+		if (!muslosEncendidos()) return;
+		ctx.setShaderColor(1f, 0.12f, 0.12f, 0.9f);
 		for (int i = 0; i < 10; i++) {
 			int x = right - i * 8 - 9;
 			int punto = i * 2 + 1;

@@ -12,7 +12,7 @@ No avisa en creativo ni espectador.
 ## Como avisa
 
 - Si tienes comida en la barra: el borde de ese slot parpadea en **rojo suave**. Si la comida es el slot seleccionado, el marco de seleccion parpadea en rojo mas marcado.
-- Si no tienes comida en la barra: los **muslos** de la barra de hambre laten en rojo suave.
+- Si no tienes comida en la barra: los **muslos** de la barra de hambre parpadean en rojo (0,3 s rojo, 0,3 s normal).
 
 Cuenta como comida cualquier item con el componente `food` del juego (nutricion > 0) y sin efectos daninos al comerlo (asi no parpadea por pez globo o carne podrida). No hay lista fija de items.
 
