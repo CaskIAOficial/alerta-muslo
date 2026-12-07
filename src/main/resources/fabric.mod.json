@@ -1,0 +1,17 @@
+{
+	"schemaVersion": 1,
+	"id": "alerta-muslo",
+	"version": "${version}",
+	"name": "Alerta muslo",
+	"description": "Si no estas a tope de vida y tu hambre esta por debajo de 18 (no regeneras), la comida de tu barra parpadea en rojo suave. Sin comida en la barra, los muslos de la barra de hambre laten en rojo.",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["com.insti.alertamuslo.AlertaMusloMod"]
+	},
+	"mixins": ["alerta-muslo.mixins.json"],
+	"depends": {
+		"minecraft": "~1.21.1",
+		"fabricloader": ">=0.16.0",
+		"java": ">=21"
+	}
+}
